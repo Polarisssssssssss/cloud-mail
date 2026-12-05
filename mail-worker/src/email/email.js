@@ -164,6 +164,22 @@ export async function email(message, env, ctx) {
 		// 有账号才推个人收件箱；无人收件（无 account / userId=0）只推全部邮件。
 		notifyMailWs(env, ctx, emailRow);
 
+		const recipientForwardMap = env.RECIPIENT_FORWARD_MAP;
+		if (recipientForwardMap && account) {
+			try {
+				const destinations = JSON.parse(recipientForwardMap);
+				const recipient = message.to.toLowerCase();
+				const destination = destinations && Object.hasOwn(destinations, recipient)
+					? destinations[recipient]
+					: undefined;
+				if (typeof destination === 'string' && destination.trim()) {
+					await message.forward(destination.trim());
+				}
+			} catch (error) {
+				console.error('按收件地址转发失败：', error);
+			}
+		}
+
 		if (ruleType === settingConst.ruleType.RULE) {
 			if (!emailService.matchForwardRule({
 				ruleEmail,
@@ -179,7 +195,7 @@ export async function email(message, env, ctx) {
 		}
 
 		//转发到其他邮箱
-		if (forwardStatus === settingConst.forwardStatus.OPEN && forwardEmail) {
+		if (!recipientForwardMap && forwardStatus === settingConst.forwardStatus.OPEN && forwardEmail) {
 
 			const emails = forwardEmail.split(',');
 
