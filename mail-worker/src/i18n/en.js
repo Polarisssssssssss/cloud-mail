@@ -5,6 +5,7 @@ const en = {
 	emptyEmail: 'Email cannot be empty',
 	emptyAccountId: 'accountId cannot be empty',
 	notEmail: 'Invalid email',
+	recipientForwardingMissingMailbox: 'Create this recipient address in Cloud Mail first',
 	notExistDomain: 'Email domain does not exist',
 	isDelAccount: 'This Email has been deleted',
 	isRegAccount: 'This Email is already registered',

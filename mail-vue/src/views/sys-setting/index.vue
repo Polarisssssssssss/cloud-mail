@@ -241,6 +241,13 @@
                   </el-button>
                 </div>
               </div>
+              <div v-if="userStore.user.type === 0" class="setting-item">
+                <div><span>{{ $t('recipientForwarding') }}</span></div>
+                <el-button class="opt-button" size="small" type="primary"
+                           :aria-label="$t('recipientForwarding')" @click="recipientForwardingShow = true">
+                  <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
+                </el-button>
+              </div>
               <div class="setting-item">
                 <div><span>{{ $t('webhook') }}</span></div>
                 <div class="forward">
@@ -629,6 +636,7 @@
           </div>
         </template>
       </el-dialog>
+      <RecipientForwarding v-if="userStore.user.type === 0" v-model="recipientForwardingShow"/>
       <el-dialog
           v-model="thirdEmailShow"
           class="forward-dialog"
@@ -942,6 +950,7 @@ import {getTextWidth} from "@/utils/text.js";
 import {fileToBase64} from "@/utils/file-utils.js"
 import {useI18n} from 'vue-i18n';
 import axios from "axios";
+import RecipientForwarding from "./recipient-forwarding.vue";
 
 defineOptions({
   name: 'sys-setting'
@@ -966,6 +975,7 @@ const turnstileShow = ref(false)
 const tgSettingShow = ref(false)
 const noticePopupShow = ref(false)
 const thirdEmailShow = ref(false)
+const recipientForwardingShow = ref(false)
 const webhookShow = ref(false)
 const forwardRulesShow = ref(false)
 const emailPrefixShow = ref(false)

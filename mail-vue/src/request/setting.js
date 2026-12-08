@@ -8,6 +8,14 @@ export function settingQuery() {
     return http.get('/setting/query')
 }
 
+export function getRecipientForwarding() {
+    return http.get('/setting/recipientForwarding')
+}
+
+export function updateRecipientForwarding(recipient, destination) {
+    return http.put('/setting/recipientForwarding', {recipient, destination})
+}
+
 export function websiteConfig() {
     return http.get('/setting/websiteConfig')
 }

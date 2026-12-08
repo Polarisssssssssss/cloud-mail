@@ -5,6 +5,7 @@ const zh = {
 	emptyEmail: '邮箱不能为空',
 	emptyAccountId: 'accountId不能为空',
 	notEmail: '非法邮箱',
+	recipientForwardingMissingMailbox: '请先在 Cloud Mail 创建该收件地址',
 	notExistDomain: '不存在的邮箱域名',
 	isDelAccount: '该邮箱已被注销',
 	isRegAccount: '该邮箱已被注册',
